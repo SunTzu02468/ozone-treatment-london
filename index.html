@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ozone Treatment London</title>
+  <style>
+    :root {
+      --bg: #f4f2ee;
+      --panel: #fbfaf8;
+      --border: #ddd7cf;
+      --text: #151515;
+      --muted: #6a6258;
+      --dark: #161311;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 26px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 38px;
+      align-items: start;
+      padding-top: 24px;
+      padding-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.45);
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #ada59b;
+      display: inline-block;
+      flex: 0 0 14px;
+    }
+
+    .logo {
+      margin: 22px 0 24px;
+      width: min(100%, 700px);
+      height: auto;
+      display: block;
+    }
+
+    h1 {
+      font-size: clamp(44px, 7vw, 86px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+      font-weight: 700;
+      max-width: 760px;
+    }
+
+    .lead {
+      font-size: clamp(20px, 2vw, 24px);
+      color: #403a33;
+      max-width: 760px;
+      line-height: 1.6;
+      margin: 0 0 28px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      padding: 18px 26px;
+      border-radius: 20px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .btn.primary {
+      background: var(--dark);
+      color: white;
+      border-color: transparent;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: var(--text);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 34px;
+      margin-bottom: 6px;
+    }
+
+    .side-card,
+    .card,
+    .dark-card,
+    .soft-card {
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .side-card {
+      padding: 36px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .inner-card {
+      border: 1px solid #e6e0d8;
+      border-radius: 30px;
+      background: var(--panel);
+      padding: 28px;
+    }
+
+    .eyebrow {
+      font-size: 14px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #876a48;
+      margin-bottom: 20px;
+    }
+
+    .feature {
+      border: 1px solid #e6e0d8;
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: white;
+      margin-bottom: 16px;
+      color: #3e3831;
+      font-size: 17px;
+    }
+
+    .dark-card {
+      background: #181311;
+      color: #fff;
+      padding: 28px;
+      margin-top: 24px;
+    }
+
+    .dark-card .eyebrow {
+      color: #efe7dc;
+      margin-bottom: 12px;
+    }
+
+    .dark-card .contact {
+      color: #ece2d7;
+      font-size: 17px;
+      margin-top: 14px;
+    }
+
+    .section {
+      padding: 22px 0 48px;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 26px;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      font-size: 24px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #554f47;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .soft-card {
+      background: #fff8e5;
+      border-color: #ebddb6;
+      padding: 28px;
+    }
+
+    .soft-card h2,
+    .card-block h2 {
+      margin-top: 0;
+      font-size: 38px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .warning {
+      border: 1px solid #eadfc3;
+      background: white;
+      border-radius: 20px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      color: #4a4135;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.55);
+      padding: 22px;
+    }
+
+    .step .num {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 26px;
+    }
+
+    .step p {
+      margin: 0;
+      color: #514a43;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .card-block {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .checklist {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .checklist li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      border: 1px solid #e7e0d8;
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      color: #49443c;
+      background: #faf9f7;
+    }
+
+    .badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: white;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 30px;
+      margin-top: 1px;
+    }
+
+    .ideal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .ideal div {
+      border: 1px solid #e7e0d8;
+      border-radius: 18px;
+      padding: 15px 16px;
+      background: #faf9f7;
+      color: #4f4941;
+    }
+
+    footer {
+      color: #6c645b;
+      font-size: 14px;
+      padding: 12px 0 40px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .split,
+      .grid-2,
+      .services,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .ideal {
+        grid-template-columns: 1fr;
+      }
+
+      .container {
+        padding: 18px;
+      }
+
+      .side-card {
+        order: 2;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="pill"><span class="dot"></span>London and surrounding area</div>
+        <img class="logo" src="./logo.png" alt="Ozone Treatment London logo" />
+
+        <h1>Professional odour removal for homes and listings</h1>
+
+        <p class="lead">
+          Remove stubborn odours from homes, listings, and interior spaces with
+          professional ozone deodorization. Fast, straightforward service for
+          smoke, pet, and cooking odours.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="tel:+15198541614">Call 519-854-1614</a>
+          <a class="btn secondary" href="mailto:ozonejustinlondon@gmail.com">Request a Quote</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><strong>50% Off</strong>New client promo</div>
+          <div class="stat"><strong>$249</strong>Promo starting price</div>
+          <div class="stat"><strong>2000+ sq ft</strong>Pricing may vary</div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <div class="inner-card">
+          <div class="eyebrow">Why clients book</div>
+          <div class="feature">Neutralizes odours instead of masking them</div>
+          <div class="feature">Useful before selling, renting, or moving into a property</div>
+          <div class="feature">Service focused on smoke, pet, and cooking odours</div>
+
+          <div class="dark-card">
+            <div class="eyebrow">Owner / Operator</div>
+            <div style="font-size: 42px; font-weight: 700; line-height: 1.05;">Justin Bullard</div>
+            <div class="contact">
+              ozonejustinlondon@gmail.com<br />
+              ozonetreatmentlondon.ca
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="services">
+        <div class="card">
+          <h3>Smoke odour removal</h3>
+          <p>
+            Practical treatment for stale smoke odours that affect comfort,
+            resale appeal, or rental turnover.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Pet odour removal</h3>
+          <p>
+            Target lingering pet smells in carpets, rooms, and occupied spaces
+            after source cleaning has been completed.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Cooking odour removal</h3>
+          <p>
+            Reduce heavy cooking odours that remain trapped in interior
+            finishes, soft surfaces, and enclosed spaces.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div class="card-block">
+        <h2>Simple process</h2>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">Step 1</div>
+            <h3>Contact</h3>
+            <p>Call or email with the property size, odour type, and preferred timing.</p>
+          </div>
+
+          <div class="step">
+            <div class="num">Step 2</div>
+            <h3>Prepare</h3>
+            <p>Follow the pre-treatment checklist before the appointment.</p>
+          </div>
+
+          <div class="step">
+            <div class="num">Step 3</div>
+            <h3>Treat</h3>
+            <p>The property is treated, aired out, and cleared for re-entry.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="soft-card">
+        <h2>Important safety notice</h2>
+        <div class="warning">Do not enter the property during ozone treatment.</div>
+        <div class="warning">Do not leave children, pets, or plants inside during treatment.</div>
+        <div class="warning">Only re-enter after the property has been cleared for safe occupancy.</div>
+        <div class="warning">Treatment timing may vary based on odour severity and square footage.</div>
+
+        <p style="color: #5c5247; font-size: 14px; line-height: 1.7; margin: 12px 0 0;">
+          Final on-site safety procedures, re-entry timing, and handling instructions
+          should be confirmed directly with the operator before service.
+        </p>
+      </div>
+    </section>
+
+    <section class="section grid-2">
+      <div class="card-block">
+        <h2>Pre-treatment checklist</h2>
+
+        <ul class="checklist">
+          <li><span class="badge">1</span><span>Remove all people and pets from the home until treatment is complete and the property has been cleared for re-entry.</span></li>
+          <li><span class="badge">2</span><span>Remove all plants from the treatment area.</span></li>
+          <li><span class="badge">3</span><span>Remove sensitive irreplaceable valuables such as old oil paintings, silver jewellery, and delicate rubber items.</span></li>
+          <li><span class="badge">4</span><span>Turn off water lines to clothes washing machines if applicable and inspect rubber lines before turning water back on.</span></li>
+          <li><span class="badge">5</span><span>Discard or remove low-value soft items that are already heavily affected by mould or strong odours if they are meant for disposal.</span></li>
+          <li><span class="badge">6</span><span>Lift items off the floor where possible to improve treatment coverage.</span></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="card-block" style="margin-bottom: 22px;">
+          <h2>Ideal for</h2>
+
+          <div class="ideal">
+            <div>Realtors</div>
+            <div>Landlords</div>
+            <div>Home sellers</div>
+            <div>Home buyers</div>
+            <div>Property managers</div>
+            <div>Residents after smoke or pet odours</div>
+          </div>
+        </div>
+
+        <div class="dark-card" style="border-radius: 34px; margin-top: 0;">
+          <h2 style="margin: 0 0 14px; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em;">
+            Get a quote
+          </h2>
+
+          <p style="color: #eadfd2; font-size: 17px; line-height: 1.7; margin: 0 0 18px;">
+            Share the property size, the odour issue, and your preferred timing.
+            Pricing may vary for larger homes and heavier odour conditions.
+          </p>
+
+          <div class="contact">
+            Phone: 519-854-1614<br />
+            Email: ozonejustinlondon@gmail.com<br />
+            Website: ozonetreatmentlondon.ca
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>Preview package using the original uploaded logo file and standard relative asset paths.</footer>
+  </div>
+</body>
+</html>

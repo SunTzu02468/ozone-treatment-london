@@ -78,6 +78,39 @@
 
     :focus-visible { outline: 3px solid var(--bright); outline-offset: 3px; border-radius: 6px; }
 
+    /* ---------- frozen top bar: call/book always in reach ---------- */
+    #topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+    #topbar .bar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    #topbar .bar-brand img { width: 150px; height: auto; display: block; }
+    #topbar .bar-cta { display: flex; gap: 10px; }
+    #topbar .btn { padding: 12px 20px; font-size: 15px; }
+    #topbar.solid {
+      background: rgba(4, 16, 29, .88);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 24px rgba(4, 16, 29, .35);
+    }
+    .lbl-short { display: none; }
+    @media (max-width: 640px) {
+      #topbar .bar { padding: 10px 16px; }
+      #topbar .bar-brand img { width: 112px; }
+      #topbar .btn { padding: 10px 14px; font-size: 13.5px; }
+      .lbl-long { display: none; }
+      .lbl-short { display: inline; }
+    }
+
     /* ---------- hero: deep blue + drifting particles ---------- */
     .hero-wrap {
       position: relative;
@@ -98,7 +131,8 @@
       z-index: 1;
       pointer-events: none;
     }
-    .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: start; padding-top: 34px; padding-bottom: 70px; }
+    .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: start; padding-top: 118px; padding-bottom: 70px; }
+    @media (max-width: 640px) { .hero { padding-top: 96px; } }
 
     .pill {
       display: inline-flex;
@@ -344,7 +378,19 @@
   </style>
 </head>
 <body>
-  <div class="hero-wrap">
+  <header id="topbar">
+    <div class="bar">
+      <a class="bar-brand" href="#top" aria-label="Ozone Treatment London — back to top">
+        <img src="./logo-white.png" alt="Ozone Treatment London logo" width="680" height="256" />
+      </a>
+      <div class="bar-cta">
+        <a class="btn primary" href="tel:+15198541614"><span class="lbl-long">Call 519-854-1614</span><span class="lbl-short">Call Now</span></a>
+        <a class="btn secondary" href="mailto:ozonejustinlondon@gmail.com"><span class="lbl-long">Request a Quote</span><span class="lbl-short">Quote</span></a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-wrap" id="top">
     <canvas id="particles" aria-hidden="true"></canvas>
     <div class="container">
       <section class="hero">
@@ -684,6 +730,14 @@
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
       els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* Frozen top bar: transparent over the hero, navy glass once scrolled. */
+    (function () {
+      var bar = document.getElementById('topbar');
+      function onScroll() { bar.classList.toggle('solid', window.scrollY > 40); }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     })();
 
     /* Any image that fails to load hides itself rather than leaving a gap. */

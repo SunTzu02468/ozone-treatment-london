@@ -174,7 +174,15 @@
 
     /* ---------- sections ---------- */
     .section { padding: 84px 0; }
-    .section.tint { background: var(--mist); }
+    /* Washed-out molecule scatter in the hero blues — the particle motif again,
+       static and faint so the white panels stay the focus. Large tile hides the
+       repeat. */
+    .section.tint {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='760' height='700' viewBox='0 0 760 700'%3E%3Cg fill='%230889ee'%3E%3Ccircle cx='72' cy='96' r='34' fill-opacity='.07'/%3E%3Ccircle cx='690' cy='60' r='18' fill-opacity='.09'/%3E%3Ccircle cx='412' cy='150' r='9' fill-opacity='.12'/%3E%3Ccircle cx='210' cy='330' r='26' fill-opacity='.06'/%3E%3Ccircle cx='585' cy='420' r='40' fill-opacity='.055'/%3E%3Ccircle cx='120' cy='585' r='14' fill-opacity='.1'/%3E%3Ccircle cx='330' cy='640' r='7' fill-opacity='.13'/%3E%3C/g%3E%3Cg fill='%23055390'%3E%3Ccircle cx='530' cy='210' r='22' fill-opacity='.07'/%3E%3Ccircle cx='260' cy='120' r='6' fill-opacity='.14'/%3E%3Ccircle cx='700' cy='560' r='28' fill-opacity='.06'/%3E%3Ccircle cx='60' cy='400' r='8' fill-opacity='.12'/%3E%3Ccircle cx='470' cy='530' r='12' fill-opacity='.1'/%3E%3C/g%3E%3Cg fill='%2358c4ff'%3E%3Ccircle cx='640' cy='300' r='10' fill-opacity='.14'/%3E%3Ccircle cx='170' cy='210' r='5' fill-opacity='.18'/%3E%3Ccircle cx='390' cy='420' r='16' fill-opacity='.09'/%3E%3Ccircle cx='245' cy='500' r='5' fill-opacity='.16'/%3E%3Ccircle cx='560' cy='660' r='9' fill-opacity='.12'/%3E%3C/g%3E%3Cg stroke='%230889ee' stroke-opacity='.08' fill='none'%3E%3Ccircle cx='412' cy='150' r='16'/%3E%3Ccircle cx='120' cy='585' r='24'/%3E%3Ccircle cx='640' cy='300' r='19'/%3E%3C/g%3E%3C/svg%3E"),
+        var(--mist);
+      background-size: 760px 700px, auto;
+    }
     .head { max-width: 640px; margin-bottom: 44px; }
     .head p { color: var(--muted); font-size: 17px; margin: 16px 0 0; }
 
@@ -578,7 +586,8 @@
       }
 
       function make() {
-        var count = Math.max(26, Math.min(70, Math.round(W * H / 26000)));
+        /* Density tripled by request — drift speed untouched. */
+        var count = Math.max(78, Math.min(210, Math.round(W * H / 8700)));
         parts = [];
         for (var i = 0; i < count; i++) {
           var big = Math.random() < 0.16;      // a few large soft bokeh discs

@@ -5,501 +5,514 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Professional ozone odour removal in London and surrounding area for smoke, pet, and cooking odours." />
   <title>Ozone Treatment London</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f2ee;
-      --panel: #fbfaf8;
-      --border: #ddd7cf;
-      --text: #151515;
-      --muted: #6a6258;
-      --dark: #161311;
-      --shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      /* Cool blue register: air and clean water. */
+      --ink: #071a2b;
+      --navy: #032a49;
+      --deep: #04101d;
+      --blue: #055390;
+      --bright: #0889ee;
+      --ice: #7fd0ff;
+      --mist: #f2f7fb;
+      --paper: #ffffff;
+      --line: #dce7f0;
+      --muted: #5a7186;
+      --shadow: 0 18px 44px rgba(7, 26, 43, 0.09);
+      --shadow-sm: 0 8px 22px rgba(7, 26, 43, 0.06);
     }
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.45;
+      font-family: Poppins, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 26px;
+    .container { max-width: 1180px; margin: 0 auto; padding: 26px; }
+
+    /* Thin display type against heavy uppercase labels. */
+    h1, h2 { font-weight: 200; letter-spacing: -0.03em; line-height: 1.04; margin: 0; }
+    h1 { font-size: clamp(40px, 6vw, 74px); }
+    h2 { font-size: clamp(30px, 4vw, 46px); }
+    h3 { font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--bright);
+      margin: 0 0 18px;
     }
 
-    .hero {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 38px;
-      align-items: start;
-      padding-top: 24px;
-      padding-bottom: 18px;
+    a { color: inherit; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 17px 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
     }
+    .btn:hover { transform: translateY(-2px); }
+    .btn.primary { background: var(--bright); color: #fff; box-shadow: 0 10px 26px rgba(8, 137, 238, .34); }
+    .btn.primary:hover { background: #0a78d0; }
+    .btn.secondary { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.5); }
+    .btn.secondary:hover { background: #fff; color: var(--navy); }
+
+    :focus-visible { outline: 3px solid var(--bright); outline-offset: 3px; border-radius: 6px; }
+
+    /* ---------- hero: deep blue + drifting particles ---------- */
+    .hero-wrap {
+      position: relative;
+      color: #fff;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 520px at 78% 16%, rgba(8, 137, 238, .28), transparent 62%),
+        radial-gradient(760px 540px at 10% 88%, rgba(5, 83, 144, .38), transparent 66%),
+        linear-gradient(160deg, var(--deep) 0%, var(--navy) 56%, #043a63 100%);
+    }
+    #particles {
+      position: absolute;
+      inset: 0;
+      /* absolutely-positioned replaced elements keep their intrinsic (bitmap)
+         size unless width/height are set explicitly */
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .hero { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; gap: 46px; align-items: start; padding-top: 34px; padding-bottom: 70px; }
 
     .pill {
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255,255,255,.34);
       border-radius: 999px;
-      padding: 14px 18px;
-      background: rgba(255, 255, 255, 0.45);
-      color: var(--muted);
-      font-size: 16px;
+      padding: 11px 20px;
+      background: rgba(255,255,255,.08);
+      color: #dbe9f6;
+      font-size: 15px;
+      backdrop-filter: blur(4px);
     }
-
     .dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 999px;
-      background: #ada59b;
-      display: inline-block;
-      flex: 0 0 14px;
+      width: 10px; height: 10px; border-radius: 999px;
+      background: var(--ice); display: inline-block; flex: 0 0 10px;
+      box-shadow: 0 0 0 0 rgba(127,208,255,.7);
+      animation: pulse 2.6s ease-out infinite;
+    }
+    @keyframes pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(127,208,255,.65); }
+      70%  { box-shadow: 0 0 0 12px rgba(127,208,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(127,208,255,0); }
     }
 
-    .logo {
-      margin: 22px 0 24px;
-      width: min(100%, 700px);
-      height: auto;
-      display: block;
-    }
+    .logo { margin: 30px 0 28px; width: min(100%, 400px); height: auto; display: block; }
 
-    h1 {
-      font-size: clamp(44px, 7vw, 86px);
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-      margin: 0 0 22px;
-      font-weight: 700;
-      max-width: 760px;
-    }
+    .hero h1 { max-width: 15ch; margin-bottom: 22px; }
+    .lead { font-size: clamp(18px, 1.6vw, 21px); color: #cddcea; max-width: 56ch; margin: 0 0 32px; }
 
-    .lead {
-      font-size: clamp(20px, 2vw, 24px);
-      color: #403a33;
-      max-width: 760px;
-      line-height: 1.6;
-      margin: 0 0 28px;
-    }
+    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
 
-    .actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 36px;
-    }
-
-    .btn {
-      display: inline-block;
-      text-decoration: none;
-      padding: 18px 26px;
-      border-radius: 20px;
-      font-size: 17px;
-      font-weight: 600;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-    }
-
-    .btn.primary {
-      background: var(--dark);
-      color: white;
-      border-color: transparent;
-    }
-
-    .btn.secondary {
-      background: white;
-      color: var(--text);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      max-width: 720px;
-    }
-
+    .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 640px; }
     .stat {
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: var(--shadow);
+      background: rgba(255,255,255,.09);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px;
+      padding: 20px;
+      font-size: 14px;
+      color: #cddcea;
+      backdrop-filter: blur(4px);
     }
-
-    .stat strong {
-      display: block;
-      font-size: 34px;
-      margin-bottom: 6px;
-    }
-
-    .side-card,
-    .card,
-    .dark-card,
-    .soft-card {
-      border: 1px solid var(--border);
-      border-radius: 34px;
-      box-shadow: var(--shadow);
-    }
+    .stat strong { display: block; font-size: 30px; font-weight: 300; color: #fff; margin-bottom: 4px; letter-spacing: -.02em; }
 
     .side-card {
-      padding: 36px;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .inner-card {
-      border: 1px solid #e6e0d8;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.2);
       border-radius: 30px;
-      background: var(--panel);
-      padding: 28px;
-    }
-
-    .eyebrow {
-      font-size: 14px;
-      letter-spacing: 0.25em;
-      text-transform: uppercase;
-      color: #876a48;
-      margin-bottom: 20px;
-    }
-
-    .feature {
-      border: 1px solid #e6e0d8;
-      border-radius: 22px;
-      padding: 18px 20px;
-      background: white;
-      margin-bottom: 16px;
-      color: #3e3831;
-      font-size: 17px;
-    }
-
-    .dark-card {
-      background: #181311;
-      color: #fff;
-      padding: 28px;
-      margin-top: 24px;
-    }
-
-    .dark-card .eyebrow {
-      color: #efe7dc;
-      margin-bottom: 12px;
-    }
-
-    .dark-card .contact {
-      color: #ece2d7;
-      font-size: 17px;
-      margin-top: 14px;
-    }
-
-    .section {
-      padding: 22px 0 48px;
-    }
-
-    .services {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: white;
       padding: 26px;
+      backdrop-filter: blur(6px);
     }
-
-    .card h3 {
-      margin: 0 0 12px;
-      font-size: 24px;
-    }
-
-    .card p {
-      margin: 0;
-      color: #554f47;
-      font-size: 16px;
-      line-height: 1.65;
-    }
-
-    .split {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .soft-card {
-      background: #fff8e5;
-      border-color: #ebddb6;
-      padding: 28px;
-    }
-
-    .soft-card h2,
-    .card-block h2 {
-      margin-top: 0;
-      font-size: 38px;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .warning {
-      border: 1px solid #eadfc3;
-      background: white;
-      border-radius: 20px;
-      padding: 15px 18px;
+    .side-card .eyebrow { color: var(--ice); }
+    .feature {
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: rgba(255,255,255,.06);
       margin-bottom: 12px;
-      color: #4a4135;
+      color: #dbe9f6;
+      font-size: 16px;
     }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    .owner-card {
+      background: #fff;
+      color: var(--ink);
+      border-radius: 24px;
+      padding: 26px;
       margin-top: 20px;
-    }
-
-    .step {
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.55);
-      padding: 22px;
-    }
-
-    .step .num {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 8px;
-    }
-
-    .step h3 {
-      margin: 0 0 10px;
-      font-size: 26px;
-    }
-
-    .step p {
-      margin: 0;
-      color: #514a43;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .card-block {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 34px;
-      padding: 30px;
       box-shadow: var(--shadow);
     }
+    .owner-card .eyebrow { color: var(--blue); margin-bottom: 10px; }
+    .owner-name { font-size: 34px; font-weight: 200; line-height: 1.05; letter-spacing: -.03em; }
+    .owner-card .contact { color: var(--muted); font-size: 15px; margin-top: 12px; line-height: 1.8; }
 
-    .checklist {
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    /* ---------- sections ---------- */
+    .section { padding: 84px 0; }
+    .section.tint { background: var(--mist); }
+    .head { max-width: 640px; margin-bottom: 44px; }
+    .head p { color: var(--muted); font-size: 17px; margin: 16px 0 0; }
+
+    .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .card .imgbox { overflow: hidden; background: var(--mist); }
+    .card .imgbox img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+    .card:hover .imgbox img { transform: scale(1.05); }
+    .card-body { padding: 24px 26px 28px; }
+    .card h3 { margin: 0 0 10px; font-size: 22px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.7; }
+
+    /* ---------- parallax band ---------- */
+    .band {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 110px 0;
+      background: var(--navy);
+    }
+    .band-bg {
+      position: absolute;
+      left: 0; right: 0; top: -12%; bottom: -12%;
+      background: url('https://images.unsplash.com/photo-1783125126989-e8e0ee49940a?q=80&w=1900&auto=format&fit=crop') center/cover no-repeat;
+      will-change: transform;
+    }
+    .band-veil { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(4,16,29,.94) 0%, rgba(3,42,73,.87) 50%, rgba(5,83,144,.74) 100%); }
+    .band .container { position: relative; z-index: 2; }
+    /* Scroll-driven rather than background-attachment:fixed — fixed attachment is
+       broken on iOS Safari. Browsers without support keep the photo still. */
+    @supports (animation-timeline: view()) {
+      .band-bg { animation: band-pan linear both; animation-timeline: view(); }
+    }
+    @keyframes band-pan { from { transform: translateY(-8%); } to { transform: translateY(8%); } }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+    .step {
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 24px;
+      background: rgba(255,255,255,.08);
+      padding: 26px;
+      backdrop-filter: blur(4px);
+    }
+    .step .num { color: var(--ice); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 10px; }
+    .step h3 { margin: 0 0 10px; font-size: 25px; font-weight: 300; }
+    .step p { margin: 0; color: #cddcea; font-size: 16px; }
+
+    /* ---------- split / checklist ---------- */
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: start; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h2 { margin-bottom: 22px; }
+
+    .warn-card { background: #fff6f2; border: 1px solid #f3d9cd; border-radius: 30px; padding: 34px; }
+    .warn-card h2 { margin-bottom: 22px; }
+    .warning {
+      border: 1px solid #f0d5c8;
+      background: #fff;
+      border-radius: 16px;
+      padding: 15px 18px;
+      margin-bottom: 12px;
+      color: #6b4632;
+      font-size: 16px;
     }
 
+    .checklist { margin: 0; padding: 0; list-style: none; }
     .checklist li {
       display: flex;
       gap: 14px;
       align-items: flex-start;
-      border: 1px solid #e7e0d8;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 14px;
-      color: #49443c;
-      background: #faf9f7;
-    }
-
-    .badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: var(--dark);
-      color: white;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 30px;
-      margin-top: 1px;
-    }
-
-    .ideal {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .ideal div {
-      border: 1px solid #e7e0d8;
+      border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 15px 16px;
-      background: #faf9f7;
-      color: #4f4941;
+      padding: 16px;
+      margin-bottom: 12px;
+      color: #35485a;
+      background: var(--mist);
+      font-size: 16px;
+    }
+    .badge {
+      width: 28px; height: 28px; border-radius: 999px;
+      background: var(--navy); color: #fff; font-size: 13px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 28px; margin-top: 2px;
     }
 
-    footer {
-      color: #6c645b;
-      font-size: 14px;
-      padding: 12px 0 40px;
+    .ideal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .ideal div {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: var(--mist);
+      color: #35485a;
+      font-size: 16px;
+    }
+
+    .quote-card {
+      background:
+        radial-gradient(480px 300px at 85% 0%, rgba(8, 137, 238, .3), transparent 65%),
+        var(--navy);
+      color: #fff;
+      border-radius: 30px;
+      padding: 34px;
+    }
+    .quote-card h2 { margin-bottom: 14px; }
+    .quote-card p { color: #cddcea; font-size: 16px; line-height: 1.75; margin: 0 0 20px; }
+    .quote-card .contact { color: #dbe9f6; font-size: 16px; line-height: 1.9; }
+
+    footer { background: var(--deep); color: #93a9bd; font-size: 14px; padding: 44px 0; }
+    footer img { width: 170px; height: auto; display: block; margin-bottom: 16px; opacity: .9; }
+
+    /* ---------- motion ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+    .reveal.in { opacity: 1; transform: none; }
+    .hero .reveal { transition-duration: .8s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1; transform: none; }
+      .band-bg { animation: none !important; }
     }
 
     @media (max-width: 980px) {
-      .hero,
-      .split,
-      .grid-2,
-      .services,
-      .steps {
-        grid-template-columns: 1fr;
-      }
-
-      .stats,
-      .ideal {
-        grid-template-columns: 1fr;
-      }
-
-      .container {
-        padding: 18px;
-      }
-
-      .side-card {
-        order: 2;
-      }
+      .hero, .split, .grid-2, .steps, .stats, .ideal { grid-template-columns: 1fr; }
+      .services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .container { padding: 20px; }
+      .side-card { order: 2; }
+      .section { padding: 60px 0; }
+      .band { padding: 80px 0; }
+      .hero h1 { max-width: none; }
+      .panel, .warn-card, .quote-card { padding: 26px; }
+    }
+    @media (max-width: 640px) {
+      .services { grid-template-columns: 1fr; }
+      .actions .btn { width: 100%; }
+      .logo { width: min(100%, 320px); }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
-      <div>
-        <div class="pill"><span class="dot"></span>London and surrounding area</div>
-        <img class="logo" src="./logo.png" alt="Ozone Treatment London logo" />
+  <div class="hero-wrap">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="container">
+      <section class="hero">
+        <div>
+          <div class="pill reveal"><span class="dot"></span>London and surrounding area</div>
 
-        <h1>Professional odour removal for homes and listings</h1>
+          <img class="logo reveal" src="./logo-white.png" alt="Ozone Treatment London logo" width="680" height="256" />
 
-        <p class="lead">
-          Remove stubborn odours from homes, listings, and interior spaces with
-          professional ozone deodorization. Fast, straightforward service for
-          smoke, pet, and cooking odours.
-        </p>
+          <h1 class="reveal">Professional odour removal for London homes and listings</h1>
 
-        <div class="actions">
-          <a class="btn primary" href="tel:+15198541614">Call 519-854-1614</a>
-          <a class="btn secondary" href="mailto:ozonejustinlondon@gmail.com">Request a Quote</a>
+          <p class="lead reveal">
+            Remove stubborn odours from homes, listings, and interior spaces with
+            professional ozone deodorization. Fast, straightforward service for
+            smoke, pet, and cooking odours.
+          </p>
+
+          <div class="actions reveal">
+            <a class="btn primary" href="tel:+15198541614">Call 519-854-1614</a>
+            <a class="btn secondary" href="mailto:ozonejustinlondon@gmail.com">Request a Quote</a>
+          </div>
+
+          <div class="stats reveal">
+            <div class="stat"><strong>50% Off</strong>New client promo</div>
+            <div class="stat"><strong>$249</strong>Promo starting price</div>
+            <div class="stat"><strong>2000+ sq ft</strong>Pricing may vary</div>
+          </div>
         </div>
 
-        <div class="stats">
-          <div class="stat"><strong>50% Off</strong>New client promo</div>
-          <div class="stat"><strong>$249</strong>Promo starting price</div>
-          <div class="stat"><strong>2000+ sq ft</strong>Pricing may vary</div>
-        </div>
-      </div>
-
-      <div class="side-card">
-        <div class="inner-card">
+        <div class="side-card reveal">
           <div class="eyebrow">Why clients book</div>
           <div class="feature">Neutralizes odours instead of masking them</div>
           <div class="feature">Useful before selling, renting, or moving into a property</div>
           <div class="feature">Service focused on smoke, pet, and cooking odours</div>
 
-          <div class="dark-card">
+          <div class="owner-card">
             <div class="eyebrow">Owner / Operator</div>
-            <div style="font-size: 42px; font-weight: 700; line-height: 1.05;">Justin Bullard</div>
+            <div class="owner-name">Justin Bullard</div>
             <div class="contact">
               ozonejustinlondon@gmail.com<br />
               ozonetreatmentlondon.ca
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+  </div>
 
-    <section class="section">
+  <section class="section">
+    <div class="container">
+      <div class="head reveal">
+        <p class="eyebrow">What we treat</p>
+        <h2>Odours that don't wash out</h2>
+      </div>
+
       <div class="services">
-        <div class="card">
-          <h3>Smoke odour removal</h3>
-          <p>
-            Practical treatment for stale smoke odours that affect comfort,
-            resale appeal, or rental turnover.
-          </p>
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1692941630865-c46333738dcc?q=80&w=900&auto=format&fit=crop" alt="Close-up of a lit cigarette with smoke rising" /></div>
+          <div class="card-body">
+            <h3>Cigarette &amp; Cannabis Smoke</h3>
+            <p>Stale smoke settles into walls, fabric, and air and stays long after the last cigarette. Ozone breaks the odour down at its source instead of covering it with fragrance.</p>
+          </div>
         </div>
 
-        <div class="card">
-          <h3>Pet odour removal</h3>
-          <p>
-            Target lingering pet smells in carpets, rooms, and occupied spaces
-            after source cleaning has been completed.
-          </p>
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1703925227556-d93b9737b848?q=80&w=900&auto=format&fit=crop" alt="Fluffy cat standing on a hardwood floor at home" /></div>
+          <div class="card-body">
+            <h3>Pet Odours</h3>
+            <p>Cat urine, dog accidents, wet fur, and litter box smells in carpets, rooms, and occupied spaces — treated after source cleaning has been completed.</p>
+          </div>
         </div>
 
-        <div class="card">
-          <h3>Cooking odour removal</h3>
-          <p>
-            Reduce heavy cooking odours that remain trapped in interior
-            finishes, soft surfaces, and enclosed spaces.
-          </p>
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1621494547944-5ddbc84514b2?q=80&w=900&auto=format&fit=crop" alt="Frying pan on a stovetop" /></div>
+          <div class="card-body">
+            <h3>Cooking Odours</h3>
+            <p>Fish, curry, garlic, and fried-food smells seep into finishes, soft surfaces, and enclosed spaces. Ozone reaches the places scrubbing can't.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1594516150843-b2a82ece1035?q=80&w=900&auto=format&fit=crop" alt="Condensation droplets on a window pane" /></div>
+          <div class="card-body">
+            <h3>Musty &amp; Mildew Smell</h3>
+            <p>Clears the musty smell associated with damp, mould, and mildew. Ozone is not a remediation service on its own — it pairs with proper cleanup of the source.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1625690180114-5530b1304127?q=80&w=900&auto=format&fit=crop" alt="Black car interior with steering wheel and dashboard" /></div>
+          <div class="card-body">
+            <h3>Vehicles &amp; Interiors</h3>
+            <p>Smoke, pet, and mildew odours trapped in upholstery, headliners, and vents — for cars, trucks, and RVs before resale or after a spill.</p>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <div class="imgbox"><img loading="lazy" src="https://images.unsplash.com/photo-1762810951632-68c9f197cf33?q=80&w=900&auto=format&fit=crop" alt="Empty white room with a large window overlooking the city" /></div>
+          <div class="card-body">
+            <h3>Pre-Listing Refresh</h3>
+            <p>A clean-air reset before photos, showings, or a new tenant. Popular with realtors and landlords preparing a property to be seen.</p>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section split">
-      <div class="card-block">
+  <section class="band">
+    <div class="band-bg" aria-hidden="true"></div>
+    <div class="band-veil" aria-hidden="true"></div>
+    <div class="container">
+      <div class="reveal">
+        <p class="eyebrow" style="color:#7fd0ff">How it works</p>
         <h2>Simple process</h2>
+      </div>
 
-        <div class="steps">
-          <div class="step">
-            <div class="num">Step 1</div>
-            <h3>Contact</h3>
-            <p>Call or email with the property size, odour type, and preferred timing.</p>
-          </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">Step 1</div>
+          <h3>Contact</h3>
+          <p>Call or email with the property size, odour type, and preferred timing.</p>
+        </div>
 
-          <div class="step">
-            <div class="num">Step 2</div>
-            <h3>Prepare</h3>
-            <p>Follow the pre-treatment checklist before the appointment.</p>
-          </div>
+        <div class="step reveal">
+          <div class="num">Step 2</div>
+          <h3>Prepare</h3>
+          <p>Follow the pre-treatment checklist before the appointment.</p>
+        </div>
 
-          <div class="step">
-            <div class="num">Step 3</div>
-            <h3>Treat</h3>
-            <p>The property is treated, aired out, and cleared for re-entry.</p>
-          </div>
+        <div class="step reveal">
+          <div class="num">Step 3</div>
+          <h3>Treat</h3>
+          <p>The property is treated, aired out, and cleared for re-entry.</p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="soft-card">
-        <h2>Important safety notice</h2>
-        <div class="warning">Do not enter the property during ozone treatment.</div>
-        <div class="warning">Do not leave children, pets, or plants inside during treatment.</div>
-        <div class="warning">Only re-enter after the property has been cleared for safe occupancy.</div>
-        <div class="warning">Treatment timing may vary based on odour severity and square footage.</div>
+  <section class="section tint">
+    <div class="container">
+      <div class="grid-2">
+        <div class="panel reveal">
+          <p class="eyebrow">Before we arrive</p>
+          <h2>Pre-treatment checklist</h2>
 
-        <p style="color: #5c5247; font-size: 14px; line-height: 1.7; margin: 12px 0 0;">
-          Final on-site safety procedures, re-entry timing, and handling instructions
-          should be confirmed directly with the operator before service.
-        </p>
+          <ul class="checklist">
+            <li><span class="badge">1</span><span>Remove all people and pets from the home until treatment is complete and the property has been cleared for re-entry.</span></li>
+            <li><span class="badge">2</span><span>Remove all plants from the treatment area.</span></li>
+            <li><span class="badge">3</span><span>Remove sensitive irreplaceable valuables such as old oil paintings, silver jewellery, and delicate rubber items.</span></li>
+            <li><span class="badge">4</span><span>Turn off water lines to clothes washing machines if applicable and inspect rubber lines before turning water back on.</span></li>
+            <li><span class="badge">5</span><span>Discard or remove low-value soft items that are already heavily affected by mould or strong odours if they are meant for disposal.</span></li>
+            <li><span class="badge">6</span><span>Lift items off the floor where possible to improve treatment coverage.</span></li>
+          </ul>
+        </div>
+
+        <div class="warn-card reveal">
+          <p class="eyebrow" style="color:#b4552a">Please read</p>
+          <h2>Important safety notice</h2>
+          <div class="warning">Do not enter the property during ozone treatment.</div>
+          <div class="warning">Do not leave children, pets, or plants inside during treatment.</div>
+          <div class="warning">Only re-enter after the property has been cleared for safe occupancy.</div>
+          <div class="warning">Treatment timing may vary based on odour severity and square footage.</div>
+
+          <p style="color: #6b4632; font-size: 14px; line-height: 1.8; margin: 14px 0 0;">
+            Final on-site safety procedures, re-entry timing, and handling instructions
+            should be confirmed directly with the operator before service.
+          </p>
+        </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section grid-2">
-      <div class="card-block">
-        <h2>Pre-treatment checklist</h2>
-
-        <ul class="checklist">
-          <li><span class="badge">1</span><span>Remove all people and pets from the home until treatment is complete and the property has been cleared for re-entry.</span></li>
-          <li><span class="badge">2</span><span>Remove all plants from the treatment area.</span></li>
-          <li><span class="badge">3</span><span>Remove sensitive irreplaceable valuables such as old oil paintings, silver jewellery, and delicate rubber items.</span></li>
-          <li><span class="badge">4</span><span>Turn off water lines to clothes washing machines if applicable and inspect rubber lines before turning water back on.</span></li>
-          <li><span class="badge">5</span><span>Discard or remove low-value soft items that are already heavily affected by mould or strong odours if they are meant for disposal.</span></li>
-          <li><span class="badge">6</span><span>Lift items off the floor where possible to improve treatment coverage.</span></li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="card-block" style="margin-bottom: 22px;">
+  <section class="section">
+    <div class="container">
+      <div class="split">
+        <div class="panel reveal">
+          <p class="eyebrow">Who books this</p>
           <h2>Ideal for</h2>
 
           <div class="ideal">
@@ -512,26 +525,162 @@
           </div>
         </div>
 
-        <div class="dark-card" style="border-radius: 34px; margin-top: 0;">
-          <h2 style="margin: 0 0 14px; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em;">
-            Get a quote
-          </h2>
+        <div class="reveal">
+          <div class="quote-card">
+            <p class="eyebrow" style="color:#7fd0ff">Get in touch</p>
+            <h2>Get a quote</h2>
 
-          <p style="color: #eadfd2; font-size: 17px; line-height: 1.7; margin: 0 0 18px;">
-            Share the property size, the odour issue, and your preferred timing.
-            Pricing may vary for larger homes and heavier odour conditions.
-          </p>
+            <p>
+              Share the property size, the odour issue, and your preferred timing.
+              Pricing may vary for larger homes and heavier odour conditions.
+            </p>
 
-          <div class="contact">
-            Phone: 519-854-1614<br />
-            Email: ozonejustinlondon@gmail.com<br />
-            Website: ozonetreatmentlondon.ca
+            <div class="actions" style="margin-bottom:22px">
+              <a class="btn primary" href="tel:+15198541614">Call 519-854-1614</a>
+              <a class="btn secondary" href="mailto:ozonejustinlondon@gmail.com">Email Justin</a>
+            </div>
+
+            <div class="contact">
+              Phone: 519-854-1614<br />
+              Email: ozonejustinlondon@gmail.com<br />
+              Website: ozonetreatmentlondon.ca
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <footer>Ozone Treatment London and surrounding area. Professional ozone odour removal for homes, listings, and interior spaces.</footer>
-  </div>
+  <footer>
+    <div class="container">
+      <img src="./logo-white.png" alt="Ozone Treatment London logo" width="680" height="256" loading="lazy" />
+      Ozone Treatment London and surrounding area. Professional ozone odour removal for homes, listings, and interior spaces.
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- drifting particle field (the OdorGone hero mechanic) ---------- */
+    (function () {
+      var canvas = document.getElementById('particles');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var wrap = canvas.parentElement;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W = 0, H = 0, parts = [], raf = 0, running = false;
+      var palette = ['#58c4ff', '#0889ee', '#a9dcff', '#ffffff'];
+
+      function size() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = wrap.clientWidth; H = wrap.clientHeight;
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function make() {
+        var count = Math.max(26, Math.min(70, Math.round(W * H / 26000)));
+        parts = [];
+        for (var i = 0; i < count; i++) {
+          var big = Math.random() < 0.16;      // a few large soft bokeh discs
+          parts.push({
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: big ? 7 + Math.random() * 9 : 1 + Math.random() * 3.4,
+            c: palette[(Math.random() * palette.length) | 0],
+            a: big ? 0.05 + Math.random() * 0.1 : 0.22 + Math.random() * 0.42,
+            vy: 0.08 + Math.random() * 0.2,    // slow upward drift
+            wob: Math.random() * 6.283,
+            ws: 0.002 + Math.random() * 0.004, // sideways wobble speed
+            tw: Math.random() * 6.283,
+            ts: 0.008 + Math.random() * 0.02   // twinkle speed
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          var glow = p.r * 2.2;
+          var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glow);
+          g.addColorStop(0, p.c);
+          g.addColorStop(1, 'rgba(8,137,238,0)');
+          ctx.globalAlpha = p.a * (0.65 + 0.35 * Math.sin(p.tw));
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, glow, 0, 6.2832);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      function step() {
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.y -= p.vy;
+          p.wob += p.ws;
+          p.tw += p.ts;
+          p.x += Math.sin(p.wob) * 0.18;
+          if (p.y < -24) { p.y = H + 24; p.x = Math.random() * W; }
+          if (p.x < -30) p.x = W + 30; else if (p.x > W + 30) p.x = -30;
+        }
+        draw();
+        raf = requestAnimationFrame(step);
+      }
+
+      function start() { if (!running && !reduced) { running = true; raf = requestAnimationFrame(step); } }
+      function stop() { running = false; cancelAnimationFrame(raf); }
+
+      size(); make(); draw();          // always paint a first frame
+      if (!reduced) {
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) {
+            es.forEach(function (e) { e.isIntersecting ? start() : stop(); });
+          }, { threshold: 0.02 }).observe(wrap);
+        } else {
+          start();
+        }
+      }
+
+      /* Track the hero's real size — it changes as fonts and images arrive,
+         not only on window resize. */
+      var t;
+      function onResize() {
+        clearTimeout(t);
+        t = setTimeout(function () { size(); make(); draw(); }, 150);
+      }
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(onResize).observe(wrap);
+      } else {
+        window.addEventListener('resize', onResize);
+      }
+    })();
+
+    /* ---------- scroll reveal with sibling stagger ---------- */
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var group = e.target.parentElement;
+          var peers = group ? [].slice.call(group.querySelectorAll(':scope > .reveal')) : [];
+          var i = peers.indexOf(e.target);
+          e.target.style.transitionDelay = (i > 0 ? i * 90 : 0) + 'ms';
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* Any image that fails to load hides itself rather than leaving a gap. */
+    document.querySelectorAll('img').forEach(function (img) {
+      img.addEventListener('error', function () { img.style.display = 'none'; });
+    });
+  </script>
 </body>
 </html>
